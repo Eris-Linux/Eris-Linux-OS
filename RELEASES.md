@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.1.0 - 2026-11-15
+
+- Major rewriting of boot and update system.
+- Prevent legacy 1.0 devices from receiving new boot protocol system images
+- Implement initramfs recovery supervisor
+- Remember the candidate image version when trial boot attempts are exhausted
+- Default device contacts to 60 seconds and enable reboot after updates
+- Store U-Boot environment redundantly in reserved MMC user-area slots
+- Start host management and time synchro before containers.
+- Contact Device Manager early while coordinating application startup
+
 ## 1.0.5 - 2026-10-31
 
 - Device Manager protection against automatic 1.0.x -> 1.1.x branch migration.
