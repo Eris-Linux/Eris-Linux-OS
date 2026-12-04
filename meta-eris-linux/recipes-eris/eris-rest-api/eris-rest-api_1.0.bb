@@ -35,7 +35,7 @@ DEPENDS += "libgpiod"
 DEPENDS += "libmicrohttpd"
 DEPENDS += "util-linux-libuuid"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 inherit update-rc.d
 INITSCRIPT_NAME = "start-${BPN}"

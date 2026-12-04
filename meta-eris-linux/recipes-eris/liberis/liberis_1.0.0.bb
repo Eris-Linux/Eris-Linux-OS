@@ -1,4 +1,4 @@
-SUMMARY = "Ersi API library"
+SUMMARY = "Eris API library"
 DESCRIPTION = "This shared library is used inside the containers to access Eris API"
 LICENSE = "CLOSED"
 
@@ -8,7 +8,7 @@ SRCREV = "eaf8f94db1504611a249f1ff8ed13dbc6aed5842"
 
 DEPENDS += "curl"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_compile() {
 	oe_runmake

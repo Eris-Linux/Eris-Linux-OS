@@ -6,7 +6,7 @@ SRC_URI += "file://Makefile"
 
 DEPENDS = "libx11"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_compile () {
 	sed -i -e 's/^#define ERIS_SYSTEM_VERSION.*$/#define ERIS_SYSTEM_VERSION "'${ERIS_SYSTEM_VERSION}'"/g' eris-dashboard.c
