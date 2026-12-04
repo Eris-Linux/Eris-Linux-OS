@@ -7,4 +7,4 @@ SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'eris-devel', '', 'file://re
 UBOOT_ENV = ""
 
 ERIS_FDT_IMAGE = "am335x-boneblack.dtb"
-ERIS_CONSOLE="console=ttyS0,115200"
+ERIS_CONSOLE = "console=ttyS0,115200"

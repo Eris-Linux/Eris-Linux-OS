@@ -1,7 +1,7 @@
 DESCRIPTION = "Eris-Linux API server between containers and host."
 LICENSE = "CLOSED"
 
-SRC_URI="                    \
+SRC_URI = "                  \
   file://api-server.c        \
   file://api-server.h        \
   file://gpio-api.c          \
