@@ -41,12 +41,25 @@ def eris_uboot_env_config(d):
 
 def eris_uboot_env_fragment(d):
     layout = eris_uboot_env_layout(d)
+    # U-Boot renamed the redundant MMC environment Kconfig options in
+    # v2025.10. Keep emitting the old names for earlier releases.
+    if bb.utils.vercmp_string(d.getVar('PV'), '2025.10') >= 0:
+        redundant_settings = (
+            'CONFIG_ENV_REDUNDANT=y',
+            'CONFIG_ENV_MMC_EMMC_HW_PARTITION=0',
+            'CONFIG_ENV_MMC_DEVICE_INDEX=%d' % layout['MMC_DEVICE'],
+        )
+    else:
+        redundant_settings = (
+            'CONFIG_SYS_REDUNDAND_ENVIRONMENT=y',
+            'CONFIG_SYS_MMC_ENV_PART=0',
+            'CONFIG_SYS_MMC_ENV_DEV=%d' % layout['MMC_DEVICE'],
+        )
+
     return '\n'.join((
         'CONFIG_ENV_IS_IN_MMC=y',
         '# CONFIG_ENV_IS_IN_FAT is not set',
-        'CONFIG_SYS_REDUNDAND_ENVIRONMENT=y',
-        'CONFIG_SYS_MMC_ENV_PART=0',
-        'CONFIG_SYS_MMC_ENV_DEV=%d' % layout['MMC_DEVICE'],
+        *redundant_settings,
         'CONFIG_ENV_SIZE=0x%x' % layout['SIZE'],
         'CONFIG_ENV_OFFSET=0x%x' % layout['OFFSET'],
         'CONFIG_ENV_OFFSET_REDUND=0x%x' % layout['OFFSET_REDUND'],
