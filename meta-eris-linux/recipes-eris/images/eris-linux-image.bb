@@ -14,6 +14,7 @@ IMAGE_NAME = "${IMAGE_BASENAME}_${ERIS_SYSTEM_MODEL}_${ERIS_SYSTEM_VERSION}_${ER
 
 inherit core-image
 inherit eris-uboot-env
+inherit eris-spdx-archive
 
 # Accept the existing WKS_FILE names used by Cooker; prefer their templates.
 WKS_FILES:prepend = "${@(d.getVar('WKS_FILE') + '.in ') if d.getVar('ERIS_UBOOT_ENV_RAW') == '1' and not d.getVar('WKS_FILE').endswith('.in') else ''}"
