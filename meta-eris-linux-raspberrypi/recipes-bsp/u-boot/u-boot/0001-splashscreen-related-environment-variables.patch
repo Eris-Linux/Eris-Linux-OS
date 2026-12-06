@@ -1,18 +1,20 @@
-From f690d9031faa4d518e2ab7efc45763c354bf8f3c Mon Sep 17 00:00:00 2001
+From 768338fb26278666e2ea7289a9b5a89d394e8699 Mon Sep 17 00:00:00 2001
 From: Christophe Blaess <christophe.blaess@logilin.fr>
 Date: Fri, 8 Aug 2025 15:16:30 +0200
 Subject: [PATCH] splashscreen related environment variables
+
 Upstream-Status: Inappropriate [eris specific]
+
 ---
- board/raspberrypi/rpi/rpi.env | 4 ++++
- 1 file changed, 4 insertions(+)
+ board/raspberrypi/rpi/rpi.env | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/board/raspberrypi/rpi/rpi.env b/board/raspberrypi/rpi/rpi.env
-index 30228285ed..1125938902 100644
+index 9ac9d6768ca..ab91ad10d78 100644
 --- a/board/raspberrypi/rpi/rpi.env
 +++ b/board/raspberrypi/rpi/rpi.env
-@@ -75,3 +75,12 @@ fdt_addr_r=0x02600000
- ramdisk_addr_r=0x02700000
+@@ -78,3 +78,12 @@ fdt_addr_r=0x05600000
+ ramdisk_addr_r=0x05700000
  
  boot_targets=mmc usb pxe dhcp
 +

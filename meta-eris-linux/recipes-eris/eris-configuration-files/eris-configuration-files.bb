@@ -15,7 +15,7 @@ do_install() {
 	echo "${ERIS_SYSTEM_MODEL}"    > ${D}${datadir}/eris-linux/system-model
 	echo "${ERIS_SYSTEM_VERSION}"  > ${D}${datadir}/eris-linux/system-version
 
-	install -m 0400 ${WORKDIR}/system-public-key.pem ${D}${datadir}/eris-linux/
+	install -m 0400 ${UNPACKDIR}/system-public-key.pem ${D}${datadir}/eris-linux/
 
 	# /etc/eris-linux/
 

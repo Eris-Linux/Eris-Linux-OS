@@ -7,9 +7,9 @@ SRC_URI += "file://usb-automount.sh"
 
 do_install() {
 	install -d ${D}${sysconfdir}/udev/rules.d/
-	install -m 0644 ${WORKDIR}/99-usb-automount.rules   ${D}${sysconfdir}/udev/rules.d/
+	install -m 0644 ${UNPACKDIR}/99-usb-automount.rules   ${D}${sysconfdir}/udev/rules.d/
 
 	install -d ${D}${sbindir}
-	install -m 755 ${WORKDIR}/usb-automount.sh   ${D}${sbindir}/
+	install -m 755 ${UNPACKDIR}/usb-automount.sh   ${D}${sbindir}/
 }
 

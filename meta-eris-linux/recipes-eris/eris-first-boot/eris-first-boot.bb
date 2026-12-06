@@ -7,5 +7,5 @@ S = "${UNPACKDIR}"
 
 do_install() {
 	install -d ${D}${sysconfdir}/early-init.d
-        install -m 0755 ${WORKDIR}/900-first-boot ${D}${sysconfdir}/early-init.d/900-first-boot
+        install -m 0755 ${UNPACKDIR}/900-first-boot ${D}${sysconfdir}/early-init.d/900-first-boot
 }

@@ -51,13 +51,13 @@ do_compile() {
 
 do_install() {
 	install -d ${D}${sysconfdir}/init.d
-	install -m 0755 ${WORKDIR}/start-${BPN} ${D}${sysconfdir}/init.d/
+	install -m 0755 ${UNPACKDIR}/start-${BPN} ${D}${sysconfdir}/init.d/
 
 	install -d ${D}/${systemd_system_unitdir}
-	install -m 0644 ${WORKDIR}/${BPN}.service ${D}/${systemd_system_unitdir}/
+	install -m 0644 ${UNPACKDIR}/${BPN}.service ${D}/${systemd_system_unitdir}/
 
 	install -d ${D}${sbindir}
-	install -m 0755 ${WORKDIR}/${BPN}  ${D}${sbindir}
+	install -m 0755 ${UNPACKDIR}/${BPN}  ${D}${sbindir}
 }
 
 FILES:${PN} += "${systemd_system_unitdir}/${BPN}.service"

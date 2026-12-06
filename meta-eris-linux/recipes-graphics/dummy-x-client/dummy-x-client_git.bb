@@ -9,8 +9,6 @@ SRCREV = "6924a5c720212b7295061a30f961286cb8d534f4"
 
 DEPENDS = "libx11"
 
-S = "${WORKDIR}/git"
-
 do_compile () {
 	oe_runmake
 }

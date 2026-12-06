@@ -25,11 +25,11 @@ INITSCRIPT_PARAMS:${PN}-network = "start 24 5 ."
 do_install() {
 
 	install -d ${D}${sbindir}
-	install -m 0755 ${WORKDIR}/${BPN}  ${D}${sbindir}/
+	install -m 0755 ${UNPACKDIR}/${BPN}  ${D}${sbindir}/
 
 	install -d ${D}${sysconfdir}/init.d
-	install -m 0755 ${WORKDIR}/${BPN}-early    ${D}${sysconfdir}/init.d/
-	install -m 0755 ${WORKDIR}/${BPN}-network  ${D}${sysconfdir}/init.d/
+	install -m 0755 ${UNPACKDIR}/${BPN}-early    ${D}${sysconfdir}/init.d/
+	install -m 0755 ${UNPACKDIR}/${BPN}-network  ${D}${sysconfdir}/init.d/
 }
 
 FILES:${PN}-early   = "${sysconfdir}/init.d/${BPN}-early"

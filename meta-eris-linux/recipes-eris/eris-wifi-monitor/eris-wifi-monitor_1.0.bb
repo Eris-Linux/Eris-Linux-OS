@@ -17,8 +17,8 @@ INITSCRIPT_PARAMS = "start 3 2 3 4 5 ."
 do_install:append() {
         install -d ${D}${sysconfdir}
         install -d ${D}${sysconfdir}/init.d
-        install -m 755 ${WORKDIR}/run-eris-wifi-monitor ${D}${sysconfdir}/init.d/
+        install -m 755 ${UNPACKDIR}/run-eris-wifi-monitor ${D}${sysconfdir}/init.d/
 	install -d ${D}${sbindir}
-	install -m 755 ${WORKDIR}/eris-wifi-monitor ${D}${sbindir}/
+	install -m 755 ${UNPACKDIR}/eris-wifi-monitor ${D}${sbindir}/
 }
 

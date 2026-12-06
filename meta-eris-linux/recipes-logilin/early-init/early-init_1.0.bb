@@ -14,8 +14,6 @@ SRC_URI = "git://github.com/cpb-/early-init.git;protocol=https;branch=master"
 PV = "1.0+git${SRCPV}"
 SRCREV = "5cd1e1df4f5b5614ae69895503840d29a60a0067"
 
-S = "${WORKDIR}/git"
-
 SRC_URI += "file://010-partitionning-at-first-boot"
 SRC_URI += "file://020-mount-tmp"
 SRC_URI += "file://030-mount-tmpfs-home"
@@ -30,12 +28,12 @@ do_install () {
 	install -m 0755 ${S}/early-init ${D}/${base_sbindir}/
 	install -d ${D}/${sysconfdir}/early-init.d
 
-	install -m 0755 ${WORKDIR}/010-partitionning-at-first-boot      ${D}${sysconfdir}/early-init.d 
-	install -m 0755 ${WORKDIR}/020-mount-tmp                        ${D}${sysconfdir}/early-init.d 
-	install -m 0755 ${WORKDIR}/030-mount-tmpfs-home                 ${D}${sysconfdir}/early-init.d 
-	install -m 0755 ${WORKDIR}/035-mount-boot-partition             ${D}${sysconfdir}/early-init.d 
-	install -m 0755 ${WORKDIR}/040-mount-data-partition             ${D}${sysconfdir}/early-init.d
-	install -m 0755 ${WORKDIR}/050-mount-overlayfs-on-etc           ${D}${sysconfdir}/early-init.d
-	install -m 0755 ${WORKDIR}/055-restore-provisioning             ${D}${sysconfdir}/early-init.d
-	install -m 0755 ${WORKDIR}/060-umount-boot-partition            ${D}${sysconfdir}/early-init.d
+	install -m 0755 ${UNPACKDIR}/010-partitionning-at-first-boot      ${D}${sysconfdir}/early-init.d 
+	install -m 0755 ${UNPACKDIR}/020-mount-tmp                        ${D}${sysconfdir}/early-init.d 
+	install -m 0755 ${UNPACKDIR}/030-mount-tmpfs-home                 ${D}${sysconfdir}/early-init.d 
+	install -m 0755 ${UNPACKDIR}/035-mount-boot-partition             ${D}${sysconfdir}/early-init.d 
+	install -m 0755 ${UNPACKDIR}/040-mount-data-partition             ${D}${sysconfdir}/early-init.d
+	install -m 0755 ${UNPACKDIR}/050-mount-overlayfs-on-etc           ${D}${sysconfdir}/early-init.d
+	install -m 0755 ${UNPACKDIR}/055-restore-provisioning             ${D}${sysconfdir}/early-init.d
+	install -m 0755 ${UNPACKDIR}/060-umount-boot-partition            ${D}${sysconfdir}/early-init.d
 }

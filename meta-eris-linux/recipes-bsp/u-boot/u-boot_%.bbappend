@@ -14,18 +14,18 @@ inherit deploy eris-uboot-env
 python eris_prepare_mmc_env() {
     if d.getVar('ERIS_UBOOT_ENV_RAW') == '1':
         import os
-        with open(os.path.join(d.getVar('WORKDIR'), 'eris-mmc-env.cfg'), 'w') as fragment:
+        with open(os.path.join(d.getVar('UNPACKDIR'), 'eris-mmc-env.cfg'), 'w') as fragment:
             fragment.write(eris_uboot_env_fragment(d))
 }
 do_configure[prefuncs] += "eris_prepare_mmc_env"
 
 # cml1's find_cfgs() reads file:// fragments directly from the layer, rather
-# than their unpacked WORKDIR copies. Merge our generated fragment explicitly,
+# than their unpacked copies. Merge our generated fragment explicitly,
 # after the vendor fragments, and resolve Kconfig again.
 do_configure:append() {
 	if [ "${ERIS_UBOOT_ENV_RAW}" = "1" ]; then
 		for configdir in ${@' '.join(d.getVar('B') + '/' + config for config in d.getVar('UBOOT_MACHINE').split()) if d.getVar('UBOOT_CONFIG') else d.getVar('B')}; do
-			merge_config.sh -m -O "$configdir" "$configdir/.config" "${WORKDIR}/eris-mmc-env.cfg"
+			merge_config.sh -m -O "$configdir" "$configdir/.config" "${UNPACKDIR}/eris-mmc-env.cfg"
 			oe_runmake -C ${S} O="$configdir" olddefconfig
 		done
 	fi
@@ -119,26 +119,26 @@ do_compile:prepend() {
 	  -e 's|@@ERIS_KERNEL_IMAGE@@|${ERIS_KERNEL_IMAGE}|g'        \
 	  -e 's|@@ERIS_RESET_GPIO_IN@@|${ERIS_RESET_GPIO_IN}|g'      \
 	  -e 's|@@ERIS_RESET_GPIO_OUT@@|${ERIS_RESET_GPIO_OUT}|g'    \
-	    "${WORKDIR}/boot.cmd.in" > "${WORKDIR}/boot.cmd"
+	    "${UNPACKDIR}/boot.cmd.in" > "${UNPACKDIR}/boot.cmd"
 
-	if grep -q '@ERIS_' "${WORKDIR}/boot.cmd"
+	if grep -q '@ERIS_' "${UNPACKDIR}/boot.cmd"
 	then
 		bbfatal "Unresolved ERIS placeholder in generated U-Boot script."
 	fi
-	${UBOOT_MKIMAGE} -A ${UBOOT_ARCH} -T script -C none -n "Boot script" -d "${WORKDIR}/boot.cmd" "${WORKDIR}/boot.scr"
+	${UBOOT_MKIMAGE} -A ${UBOOT_ARCH} -T script -C none -n "Boot script" -d "${UNPACKDIR}/boot.cmd" "${UNPACKDIR}/boot.scr"
 
 }
 
  
 do_install:append() {
 	install -d ${D}/boot
-	install -m 0644 ${WORKDIR}/eris-splashscreen.bmp  ${D}/boot/splashscreen.bmp
+	install -m 0644 ${UNPACKDIR}/eris-splashscreen.bmp  ${D}/boot/splashscreen.bmp
 }
 
 
 do_deploy:prepend() {
 	install -d ${DEPLOYDIR}
-	install -m 0644 ${WORKDIR}/boot.scr ${DEPLOYDIR}
+	install -m 0644 ${UNPACKDIR}/boot.scr ${DEPLOYDIR}
 }
 
 
