@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.2.1 - 2026-12-14
+
+- Fix a pointer bug in API.
+
 ## 1.2.0 - 2026-12-07
 
 - Major update to be compatible with Yocto Wrynose branch.
