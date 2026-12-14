@@ -218,7 +218,7 @@ static enum MHD_Result get_system_type(struct MHD_Connection *connection)
 
 static enum MHD_Result get_system_uuid(struct MHD_Connection *connection)
 {
-	char *uuid;
+	char *uuid = NULL;
 
 	if (read_parameter_value(SYSTEM_UUID_PREFIX, &uuid) == 0) {
 		if (uuid != NULL) {
