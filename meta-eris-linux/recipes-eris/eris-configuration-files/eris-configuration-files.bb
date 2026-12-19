@@ -5,6 +5,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 SRC_URI += "file://system-public-key.pem"
 
+S = "${UNPACKDIR}"
+
 do_install() {
 
 	# /usr/share/eris-linux/system-version

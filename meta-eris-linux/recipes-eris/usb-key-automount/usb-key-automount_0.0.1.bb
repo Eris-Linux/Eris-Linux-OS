@@ -5,6 +5,8 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 SRC_URI += "file://99-usb-automount.rules"
 SRC_URI += "file://usb-automount.sh"
 
+S = "${UNPACKDIR}"
+
 do_install() {
 	install -d ${D}${sysconfdir}/udev/rules.d/
 	install -m 0644 ${UNPACKDIR}/99-usb-automount.rules   ${D}${sysconfdir}/udev/rules.d/

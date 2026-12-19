@@ -16,6 +16,8 @@ RDEPENDS:${PN} += "busybox coreutils"
 inherit systemd
 SYSTEMD_SERVICE:${PN} += "${BPN}.service"
 
+S = "${UNPACKDIR}"
+
 do_install() {
 	install -d ${D}${sysconfdir}/init.d
 	install -m 0755 ${UNPACKDIR}/start-${BPN} ${D}${sysconfdir}/init.d/

@@ -10,6 +10,8 @@ SRC_URI += "file://${BPN}-network"
 
 inherit update-rc.d
 
+S = "${UNPACKDIR}"
+
 PACKAGES =+ "${PN}-early ${PN}-network"
 
 INITSCRIPT_PACKAGES = "${PN}-early ${PN}-network"

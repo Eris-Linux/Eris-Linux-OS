@@ -14,6 +14,8 @@ inherit update-rc.d
 INITSCRIPT_NAME = "run-eris-wifi-monitor"
 INITSCRIPT_PARAMS = "start 3 2 3 4 5 ."
 
+S = "${UNPACKDIR}"
+
 do_install:append() {
         install -d ${D}${sysconfdir}
         install -d ${D}${sysconfdir}/init.d
